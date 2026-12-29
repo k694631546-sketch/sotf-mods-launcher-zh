@@ -1,0 +1,468 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+
+    <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+      <title>Class SImageOptions
+ | RedLoader Docs </title>
+      <meta name="viewport" content="width=device-width">
+      <meta name="title" content="Class SImageOptions
+ | RedLoader Docs ">
+      <meta name="generator" content="docfx ">
+  
+      <link rel="shortcut icon" href="../https://github.com/ToniMacaroni/RedLoader/blob/16cc6bb13745526a451eab0fd1ce02f7b128916f/Resources/favicon.ico?raw=true">
+      <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/night-owl.min.css">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css" integrity="sha384-EvBWSlnoFgZlXJvpzS+MAUEjvN7+gcCwH+qh7GRFOGgZO0PuwOFro7qPOJnLfe7l" crossorigin="anonymous">
+      <link rel="stylesheet" href="../styles/config.css">
+      <link rel="stylesheet" href="../styles/discord.css">
+      <link rel="stylesheet" href="../styles/singulink.css">
+      <link rel="stylesheet" href="../styles/main.css">
+      <meta property="docfx:navrel" content="../toc.html">
+      <meta property="docfx:tocrel" content="toc.html">
+  
+  <meta property="docfx:rel" content="../">
+  
+    </head>
+    <body>
+        <div class="top-navbar">
+            <a class="burger-icon" onclick="toggleMenu()">
+                <svg name="Hamburger" style="vertical-align: middle;" width="34" height="34" viewbox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" clip-rule="evenodd" d="M20 6H4V9H20V6ZM4 10.999H20V13.999H4V10.999ZM4 15.999H20V18.999H4V15.999Z"></path></svg>
+            </a>
+
+
+            <a class="brand" href="../index.html">
+              <img src="../https://github.com/ToniMacaroni/RedLoader/blob/cd2308cbe9b7b8c68eb6217ecb557ab417479208/Resources/redlogo.png?raw=true" alt="" class="logomark">
+              <span class="brand-title"></span>
+            </a>        </div>
+
+        <div class="body-content">
+            <div id="blackout" class="blackout" onclick="toggleMenu()"></div>
+
+            <nav id="sidebar" role="navigation">
+                <div class="sidebar">
+
+                    <div>
+                      <div class="mobile-hide">
+
+                        <a class="brand" href="../index.html">
+                          <img src="../https://github.com/ToniMacaroni/RedLoader/blob/cd2308cbe9b7b8c68eb6217ecb557ab417479208/Resources/redlogo.png?raw=true" alt="" class="logomark">
+                          <span class="brand-title"></span>
+                        </a>                      </div>
+
+                      <div class="sidesearch">
+                        <form id="search" role="search" class="search">
+                            <i class="bi bi-search search-icon"></i>
+                            <input type="text" id="search-query" placeholder="Search" autocomplete="off">
+                        </form>
+                      </div>
+
+                      <div id="navbar">
+                      </div>
+                    </div>                    <div class="sidebar-item-separator"></div>
+
+                        <div id="sidetoggle">
+                          <div id="sidetoc"></div>
+                        </div>
+                </div>
+            </nav>
+
+            <main class="main-panel">
+
+                <div id="search-results" style="display: none;">
+                  <h1 class="search-list">Search Results for <span></span></h1>
+                  <div class="sr-items">
+                    <p><i class="bi bi-hourglass-split index-loading"></i></p>
+                  </div>
+                  <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+                </div>
+ 
+
+                <div role="main" class="hide-when-search">
+
+                        <div class="subnav navbar navbar-default">
+                          <div class="container hide-when-search" id="breadcrumb">
+                            <ul class="breadcrumb">
+                              <li></li>
+                            </ul>
+                          </div>
+                        </div>
+
+
+                    <article class="content wrap" id="_content" data-uid="SUI.SImageOptions">
+
+
+
+  <h1 id="SUI_SImageOptions" data-uid="SUI.SImageOptions" class="text-break">Class SImageOptions
+</h1>
+  <div class="markdown level0 summary"></div>
+  <div class="markdown level0 conceptual"></div>
+  <div class="inheritance">
+    <h5>Inheritance</h5>
+    <div class="level0"><a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object">object</a></div>
+    <div class="level1"><a class="xref" href="SUI.SUiElement.html">SUiElement</a></div>
+    <div class="level2"><a class="xref" href="SUI.SUiElement-1.html">SUiElement</a>&lt;<a class="xref" href="SUI.SImageOptions.html">SImageOptions</a>&gt;</div>
+    <div class="level3"><a class="xref" href="SUI.SUiElement-2.html">SUiElement</a>&lt;<a class="xref" href="SUI.SImageOptions.html">SImageOptions</a>, <span class="xref">Texture</span>&gt;</div>
+    <div class="level4"><span class="xref">SImageOptions</span></div>
+  </div>
+  <div class="inheritedMembers">
+    <h5>Inherited Members</h5>
+    <div>
+      <a class="xref" href="SUI.SUiElement-2.html#SUI_SUiElement_2_Observable">SUiElement&lt;SImageOptions, Texture&gt;.Observable</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-2.html#SUI_SUiElement_2_Bind_SUI_Observable__1__">SUiElement&lt;SImageOptions, Texture&gt;.Bind(Observable&lt;Texture&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-2.html#SUI_SUiElement_2_Unbind">SUiElement&lt;SImageOptions, Texture&gt;.Unbind()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-2.html#SUI_SUiElement_2_RegisterObservable_SUI_Observable__1__">SUiElement&lt;SImageOptions, Texture&gt;.RegisterObservable(Observable&lt;Texture&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-2.html#SUI_SUiElement_2_UnregisterObservable_SUI_Observable__1__">SUiElement&lt;SImageOptions, Texture&gt;.UnregisterObservable(Observable&lt;Texture&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-2.html#SUI_SUiElement_2_OnObservaleChanged__1_">SUiElement&lt;SImageOptions, Texture&gt;.OnObservaleChanged(Texture)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_TextObject">SUiElement&lt;SImageOptions&gt;.TextObject</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_VisibilityObservable">SUiElement&lt;SImageOptions&gt;.VisibilityObservable</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_VisibilityObservalbleChanged_System_Boolean_">SUiElement&lt;SImageOptions&gt;.VisibilityObservalbleChanged(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_BindVisibility_SUI_Observable_System_Boolean__">SUiElement&lt;SImageOptions&gt;.BindVisibility(Observable&lt;bool&gt;)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_UnbindVisibility">SUiElement&lt;SImageOptions&gt;.UnbindVisibility()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Name_System_String_">SUiElement&lt;SImageOptions&gt;.Name(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Id_System_String_">SUiElement&lt;SImageOptions&gt;.Id(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Class_System_String_">SUiElement&lt;SImageOptions&gt;.Class(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Text_System_String_">SUiElement&lt;SImageOptions&gt;.Text(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_RichText_System_String_">SUiElement&lt;SImageOptions&gt;.RichText(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_FontSize_System_Int32_">SUiElement&lt;SImageOptions&gt;.FontSize(int)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_FontAutoSize_System_Boolean_">SUiElement&lt;SImageOptions&gt;.FontAutoSize(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_FontColor_UnityEngine_Color_">SUiElement&lt;SImageOptions&gt;.FontColor(Color)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_FontColor_System_String_">SUiElement&lt;SImageOptions&gt;.FontColor(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Find__1_System_String_">SUiElement&lt;SImageOptions&gt;.Find&lt;TObj&gt;(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_MinOffset_System_Nullable_System_Int32__System_Nullable_System_Int32__">SUiElement&lt;SImageOptions&gt;.MinOffset(int?, int?)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_MaxOffset_System_Nullable_System_Int32__System_Nullable_System_Int32__">SUiElement&lt;SImageOptions&gt;.MaxOffset(int?, int?)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Size_System_Nullable_System_Single__System_Nullable_System_Single__">SUiElement&lt;SImageOptions&gt;.Size(float?, float?)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Size_UnityEngine_Vector2_">SUiElement&lt;SImageOptions&gt;.Size(Vector2)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Position_System_Nullable_System_Single__System_Nullable_System_Single__">SUiElement&lt;SImageOptions&gt;.Position(float?, float?)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Width_System_Single_">SUiElement&lt;SImageOptions&gt;.Width(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Height_System_Single_">SUiElement&lt;SImageOptions&gt;.Height(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_PHeight_System_Single_">SUiElement&lt;SImageOptions&gt;.PHeight(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_PWidth_System_Single_">SUiElement&lt;SImageOptions&gt;.PWidth(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_MHeight_System_Single_">SUiElement&lt;SImageOptions&gt;.MHeight(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_MWidth_System_Single_">SUiElement&lt;SImageOptions&gt;.MWidth(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_FlexHeight_System_Single_">SUiElement&lt;SImageOptions&gt;.FlexHeight(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_FlexWidth_System_Single_">SUiElement&lt;SImageOptions&gt;.FlexWidth(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_RectPadding_System_Single_System_Single_System_Single_System_Single_">SUiElement&lt;SImageOptions&gt;.RectPadding(float, float, float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_RectPadding_System_Single_System_Single_">SUiElement&lt;SImageOptions&gt;.RectPadding(float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_RectPadding_System_Single_">SUiElement&lt;SImageOptions&gt;.RectPadding(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_HFill">SUiElement&lt;SImageOptions&gt;.HFill()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_VFill">SUiElement&lt;SImageOptions&gt;.VFill()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_VOffset_System_Single_System_Single_">SUiElement&lt;SImageOptions&gt;.VOffset(float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_HOffset_System_Single_System_Single_">SUiElement&lt;SImageOptions&gt;.HOffset(float, float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Pivot_System_Nullable_System_Single__System_Nullable_System_Single__">SUiElement&lt;SImageOptions&gt;.Pivot(float?, float?)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_AspectRatio_UnityEngine_UI_AspectRatioFitter_AspectMode_">SUiElement&lt;SImageOptions&gt;.AspectRatio(AspectRatioFitter.AspectMode)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Anchor_SUI_AnchorType_">SUiElement&lt;SImageOptions&gt;.Anchor(AnchorType)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Dock_SUI_EDockType_">SUiElement&lt;SImageOptions&gt;.Dock(EDockType)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Ppu_System_Single_">SUiElement&lt;SImageOptions&gt;.Ppu(float)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Visible_System_Boolean_">SUiElement&lt;SImageOptions&gt;.Visible(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Active_System_Boolean_">SUiElement&lt;SImageOptions&gt;.Active(bool)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Toggle">SUiElement&lt;SImageOptions&gt;.Toggle()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_OnClick_System_Action_">SUiElement&lt;SImageOptions&gt;.OnClick(Action)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Add_SUI_SUiElement_">SUiElement&lt;SImageOptions&gt;.Add(SUiElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement-1.html#SUI_SUiElement_1_Item_System_String_">SUiElement&lt;SImageOptions&gt;.this[string]</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_RectTransform">SUiElement.RectTransform</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_Root">SUiElement.Root</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_Parent">SUiElement.Parent</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement__id">SUiElement._id</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement__classes">SUiElement._classes</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_SetParent_UnityEngine_Transform_">SUiElement.SetParent(Transform)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_SetParent_SUI_SUiElement_">SUiElement.SetParent(SUiElement)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_Remove">SUiElement.Remove()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_As__1">SUiElement.As&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_GetClass_System_String_">SUiElement.GetClass(string)</a>
+    </div>
+    <div>
+      <a class="xref" href="SUI.SUiElement.html#SUI_SUiElement_GetOrAdd__1">SUiElement.GetOrAdd&lt;T&gt;()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gettype">object.GetType()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.memberwiseclone">object.MemberwiseClone()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.tostring">object.ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object)">object.Equals(object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.equals#system-object-equals(system-object-system-object)">object.Equals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.referenceequals">object.ReferenceEquals(object, object)</a>
+    </div>
+    <div>
+      <a class="xref" href="https://learn.microsoft.com/dotnet/api/system.object.gethashcode">object.GetHashCode()</a>
+    </div>
+  </div>
+  <h6><strong>Namespace</strong>: <a class="xref" href="SUI.html">SUI</a></h6>
+  <h6><strong>Assembly</strong>: SonsSdk.dll</h6>
+  <h5 id="SUI_SImageOptions_syntax">Syntax</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public class SImageOptions : SUiElement&lt;SImageOptions, Texture&gt;</code></pre>
+  </div>
+  <h3 id="constructors">Constructors
+</h3>
+  <a id="SUI_SImageOptions__ctor_" data-uid="SUI.SImageOptions.#ctor*"></a>
+  <h4 id="SUI_SImageOptions__ctor_UnityEngine_GameObject_" data-uid="SUI.SImageOptions.#ctor(UnityEngine.GameObject)">SImageOptions(GameObject)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SImageOptions(GameObject root)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">GameObject</span></td>
+        <td><span class="parametername">root</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="fields">Fields
+</h3>
+  <h4 id="SUI_SImageOptions_ImageObject" data-uid="SUI.SImageOptions.ImageObject">ImageObject</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public RawImage ImageObject</code></pre>
+  </div>
+  <h5 class="fieldValue">Field Value</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">RawImage</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h3 id="methods">Methods
+</h3>
+  <a id="SUI_SImageOptions_OnObservaleChanged_" data-uid="SUI.SImageOptions.OnObservaleChanged*"></a>
+  <h4 id="SUI_SImageOptions_OnObservaleChanged_UnityEngine_Texture_" data-uid="SUI.SImageOptions.OnObservaleChanged(UnityEngine.Texture)">OnObservaleChanged(Texture)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">protected override void OnObservaleChanged(Texture value)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">Texture</span></td>
+        <td><span class="parametername">value</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="SUI.SUiElement{SUI.SImageOptions,UnityEngine.Texture}.html#SUI.SUiElement{SUI.SImageOptions,UnityEngine.Texture}.OnObservaleChanged(UnityEngine.Texture)">SUiElement&lt;SImageOptions, Texture&gt;.OnObservaleChanged(Texture)</a></div>
+  <a id="SUI_SImageOptions_Texture_" data-uid="SUI.SImageOptions.Texture*"></a>
+  <h4 id="SUI_SImageOptions_Texture_UnityEngine_Texture_" data-uid="SUI.SImageOptions.Texture(UnityEngine.Texture)">Texture(Texture)</h4>
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="declaration">Declaration</h5>
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public SImageOptions Texture(Texture texture)</code></pre>
+  </div>
+  <h5 class="parameters">Parameters</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Name</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="xref">Texture</span></td>
+        <td><span class="parametername">texture</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+  <h5 class="returns">Returns</h5>
+  <table class="table table-bordered table-condensed">
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><a class="xref" href="SUI.SImageOptions.html">SImageOptions</a></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+</article>
+                </div>
+
+            </main>
+        </div>
+
+
+        <script src="https://code.jquery.com/jquery-3.6.3.min.js" integrity="sha256-pvPw+upLPUjgMXY0G+8O0xUf+/Im1MZjXxxgOcBQBXU=" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js" integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.min.js" integrity="sha384-+sLIOodYLS7CIrQpBjl+C7nPvqq+FbNUBDunl/OZv93DB7Ln/533i8e/mZXLi/P+" crossorigin="anonymous"></script>
+        <script src="//cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+        <script type="text/javascript" src="../styles/jquery.twbsPagination.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/mark.js@8.11.1/dist/jquery.mark.min.js"></script>
+        <script type="text/javascript" src="../styles/url.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/anchor-js@5.0.0/anchor.min.js"></script>
+        <script type="text/javascript" src="../styles/docfx.js"></script>
+        <script type="text/javascript" src="../styles/main.js"></script>
+        <script type="text/javascript" src="../styles/singulink.js"></script>    </body>
+</html>

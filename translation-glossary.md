@@ -24,7 +24,7 @@
 - Close → 关闭
 - Cancel → 取消
 - Save → 保存（存档语境）/ 存档
-- Load → 加载 / 读取
+- Load → 载入（与游戏官方菜单一致）
 - Restore → 恢复
 - Rename → 重命名
 - Reset → 重置
@@ -59,17 +59,18 @@
 - Run → 奔跑
 - Movement → 移动
 - Teleport → 传送
-- Inventory / Backpack → 背包
+- Inventory → 物品栏（游戏官方用词）；Backpack → 背包
 - Items → 物品
 - Building / Build → 建造
 - Vehicles → 载具
 - Golf cart → 高尔夫球车
-- Knight V → 骑士 V（载具名）
+- Knight V → 保留英文 Knight V（游戏官方用词）
+- Crossbow → 十字弓弩
 - Glider → 滑翔翼
 - Look / appearance → 外观
 - Performance → 性能
 - ESP → 透视
-- God mode → 无敌模式
+- God mode → 上帝模式（游戏官方用词）
 - Infinite health → 无限生命
 - Infinite stamina → 无限体力
 - Infinite ammo → 无限弹药
@@ -79,7 +80,9 @@
 - Always rested → 精力充沛
 - Freeze time → 冻结时间
 - Instant build → 秒建
-- Logs / Planks / Stones → 圆木 / 木板 / 石头
+- Logs / Planks / Stones → 原木 / 木板 / 石头
+- Half log / Quarter log / Half plank → 半圆木 / 1/4圆木 / 半木板
+- Log / Logs → 原木（"Logs: put away / take out" → 原木：收起 / 取出）
 - Sticks → 木棍
 - Lighter → 打火机
 - Aim → 瞄准
@@ -89,7 +92,11 @@
 - Autosave → 自动存档
 - Backup → 备份
 - FPS → 帧率 / FPS（保留 FPS 英文，描述用「帧率」）
-- Grass → 草地；Shadows → 阴影；Trees & objects distance → 树木与物体距离
+- Grass → 草；Shadows → 阴影；Trees & objects distance → 树木与物体距离
+- Pickup → 捡起；Zoom → 放大；Balanced → 平衡；Always → 总是（官方设置/提示用词）
+
+> 官方词表来源：游戏 Addressables 中的 `localization-string-tables-chinese(simplified)(zh)` 与英文表
+> （`Menus` / `Bindings` / `Items` / `SettingsTooltips` / `ScreenPrompts` 等）。物品名称以 `Items` 表为准。
 
 ## 键位/输入
 - Ctrl / Shift / Alt → 保留 Ctrl / Shift / Alt（不翻译）
@@ -101,7 +108,7 @@
 
 ## 规则（重要）
 1. 只翻译用户可见的 UI 文本（标题、按钮、标签、提示、说明、状态）。
-2. **不要翻译**：配置键名（如 `Fly/Key`、`KelvinWorkSpeed`、`CartPreset`、`nm_global`）、文件路径、.cfg/.txt 文件名、日志/报错内部文本（如 `Menu draw error:`）、格式化模板（`{0}`、`{0:0}`）、正则、技术标识（`rias.sotf.nebulamenu`）。
+2. **不要翻译**：配置文件里的键名/保存值（如 `Fly/Key`、`KelvinWorkSpeed`、`CartPreset`、`nm_global`）、文件路径、.cfg/.txt 文件名、日志/报错内部文本（如 `Menu draw error:`）、格式化模板（`{0}`、`{0:0}`）、正则、技术标识（`rias.sotf.nebulamenu`）。但**设置界面显示给用户的分组名、配置项名称和说明文字必须翻译**。
 3. 保留富文本标签 `<b>` `<color=#...>` `</b>` `</color>` `<size=...>` 不变，只翻译标签之间的文字。
 4. 保留占位符和数字格式，例如 `×{0:0.0}` → `×{0:0.0}`（不翻译），`Fly on (speed ` 这样的拼接片段要翻译成能衔接的文本。
 5. 品牌名「Nebula Menu」「RedLoader」「SotF」「Sons of the Forest」保留原文或译为「森林之子」（游戏名）。

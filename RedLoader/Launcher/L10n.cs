@@ -26,7 +26,8 @@ public static partial class LauncherWindow
     // ---------------------------------------------------------------------------
 
     static Dictionary<string, string> _zh;
-    static Dictionary<string, string> _zhExact; // case-insensitive whole-string lookup
+    static Dictionary<string, string> _zhExact; // case-sensitive whole-string lookup
+    static Dictionary<string, string> _zhFold;  // case-insensitive fallback (prefers uppercase spellings)
     static string[] _zhFragKeys;                // fragment keys (contain a non-letter), longest first
     static bool _l10nInit;
     static readonly Dictionary<string, string> _trCache = new();
@@ -43,13 +44,20 @@ public static partial class LauncherWindow
             var dict = JsonSerializer.Deserialize<Dictionary<string, string>>(reader.ReadToEnd());
             if (dict == null || dict.Count == 0) return;
             _zh = dict;
-            _zhExact = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            _zhExact = new Dictionary<string, string>(StringComparer.Ordinal);
+            _zhFold = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             var frags = new List<string>();
             foreach (var kv in dict)
             {
                 _zhExact[kv.Key] = kv.Value;
                 if (!IsWord(kv.Key)) frags.Add(kv.Key);
             }
+            // Case-insensitive fallback: a key that carries capitalisation ("Profiles") wins over an
+            // all-lowercase variant ("profiles") so letter-case noise cannot pick the wrong reading.
+            foreach (var kv in dict)
+                if (HasUpper(kv.Key)) _zhFold[kv.Key] = kv.Value;
+            foreach (var kv in dict)
+                if (!HasUpper(kv.Key) && !_zhFold.ContainsKey(kv.Key)) _zhFold[kv.Key] = kv.Value;
             frags.Sort(static (a, b) => b.Length.CompareTo(a.Length));
             _zhFragKeys = frags.ToArray();
         }
@@ -67,6 +75,25 @@ public static partial class LauncherWindow
         return true;
     }
 
+    static bool HasUpper(string s)
+    {
+        foreach (var c in s)
+            if (c >= 'A' && c <= 'Z') return true;
+        return false;
+    }
+
+    static bool IsAsciiLetter(char c) => (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
+
+    /// <summary>A fragment touching a word character on either side must not cut into a larger English word
+    /// (" s" matches "10 s" but not the "s" of "sentence").</summary>
+    static bool AtBoundary(string s, int index, string key)
+    {
+        if (IsAsciiLetter(key[0]) && index > 0 && IsAsciiLetter(s[index - 1])) return false;
+        var end = index + key.Length;
+        if (IsAsciiLetter(key[key.Length - 1]) && end < s.Length && IsAsciiLetter(s[end])) return false;
+        return true;
+    }
+
     /// <summary>Translate a UI string (exact match, then safe fragment replacement).</summary>
     static string Tr(string text)
     {
@@ -81,6 +108,10 @@ public static partial class LauncherWindow
             {
                 result = exact;
             }
+            else if (_zhFold.TryGetValue(text, out var fold))
+            {
+                result = fold;
+            }
             else
             {
                 // Skip pure-CJK/symbol/digit text: it carries no English fragment to match.
@@ -94,8 +125,9 @@ public static partial class LauncherWindow
                     foreach (var k in _zhFragKeys)
                     {
                         int i = 0;
-                        while ((i = result.IndexOf(k, i, StringComparison.OrdinalIgnoreCase)) >= 0)
+                        while (i <= result.Length - k.Length && (i = result.IndexOf(k, i, StringComparison.OrdinalIgnoreCase)) >= 0)
                         {
+                            if (!AtBoundary(result, i, k)) { i = i + 1; continue; }
                             var zh = _zh[k];
                             result = result.Substring(0, i) + zh + result.Substring(i + k.Length);
                             i += zh.Length; // skip past the replacement

@@ -1883,6 +1883,9 @@ public static partial class LauncherWindow
         Plate(g, "back", "Back", width - 80 * s - bw, height - 60 * s - 40 * s, 21, false, Back);
     }
 
+    // "Profiles" under Audio is the dynamic-range audio profile, not a game profile.
+    static string OptionLabel(GameOptions.Option o) => o.Key == "Audio.DynamicRangeProfile" ? "音频动态范围" : o.Label;
+
     // The rows take the left half; what the row in hand does is shown on the right.
     static void OptionRows(IntPtr g, float top, float bottom)
     {
@@ -1902,7 +1905,7 @@ public static partial class LauncherWindow
             if (described == key) current = opt;
             RowBack(g, key, left, y, cw, rowH, hot || described == key);
             float k = anim.GetValueOrDefault(key);
-            Txt(g, opt.Label, left + (18 + 6 * k) * s, y + (rowH - 24 * s) / 2 - 2 * s, 22 * s, Argb(0.85f + 0.15f * k, 1, 1, 1), Face.Mont, 0.5f);
+            Txt(g, OptionLabel(opt), left + (18 + 6 * k) * s, y + (rowH - 24 * s) / 2 - 2 * s, 22 * s, Argb(0.85f + 0.15f * k, 1, 1, 1), Face.Mont, 0.5f);
             Control(g, opt, key, left + cw - (ControlWidth + 18) * s, y, ControlWidth * s, rowH);
         });
         current ??= opts.FirstOrDefault();
@@ -1910,14 +1913,14 @@ public static partial class LauncherWindow
         {
             var info = current.Kind switch
             {
-                "slider" => $"From {Num(current, current.Min)} to {Num(current, current.Max)}.\nDefault: {Num(current, current.DefFloat)}.",
-                "toggle" => $"Default: {(current.DefBool ? "On" : "Off")}.",
-                _ => (current.Options.Count > 0 && current.Options.Count <= 12 ? string.Join(" · ", current.Options.Select(x => current.Key == "Gui.Language" ? x : x)) + "\n" : "")
-                     + (string.IsNullOrEmpty(current.DefString) ? "" : $"Default: {current.DefString}."),
+                "slider" => $"从 {Num(current, current.Min)} 到 {Num(current, current.Max)}。\n默认：{Num(current, current.DefFloat)}。",
+                "toggle" => $"默认：{Tr(current.DefBool ? "On" : "Off")}。",
+                _ => (current.Options.Count > 0 && current.Options.Count <= 12 ? string.Join(" · ", current.Options.Select(x => current.Key == "Gui.Language" ? x : Tr(x))) + "\n" : "")
+                     + (string.IsNullOrEmpty(current.DefString) ? "" : $"默认：{Tr(current.Key == "Gui.Language" ? GameOptions.Pretty(current, current.DefString) : current.DefString)}。"),
             };
             if (current.Entry != null)
             {
-                Info(g, current.Label, (current.Help != "" ? current.Help + "\n\n" : "") + info
+                Info(g, OptionLabel(current), (current.Help != "" ? current.Help + "\n\n" : "") + info
                     + (current.NeedsRestart ? "\n\nThis mod applies its changes on the next start: the game restarts with them when you press play."
                         : "\n\nSaved to the mod's own settings file; the mod takes it at once.")
                     + "\nThe same settings are in the game's pause menu › Mod settings.");
@@ -1926,7 +1929,7 @@ public static partial class LauncherWindow
             if (current.Kind == "picture")
             {
                 var file = CustomArt.Get(current.Help);
-                Info(g, current.Label, (current.Help == CustomArt.Logo
+                Info(g, OptionLabel(current), (current.Help == CustomArt.Logo
                         ? "Your own logo at the top left of the title page, in place of the game's. A PNG with a transparent background looks best; it is drawn 195 wide at 1080p, taller pictures are cut at 162."
                         : "Your own picture behind the title page, in place of the game's title scene. It fills the screen and is cropped to it; the left side is shaded so the menu reads.")
                     + "\n\nPNG, JPG, BMP or GIF. A copy is kept by the launcher, so the file can be moved afterwards. For every profile."
@@ -1945,7 +1948,7 @@ public static partial class LauncherWindow
                 info += "\n\nWhile you are in the menu the game already loads the last save of the active profile, so CONTINUE "
                     + "starts at once. The title page shows how far it is. Mods, profiles and other saves can still be chosen: "
                     + "the game then goes back to its title first. Off: nothing loads until you press play.";
-            Info(g, current.Label, info + (current.Key.StartsWith("Launcher.") ? "\n\nClick or use ← → to change it. Saved with the launcher."
+            Info(g, OptionLabel(current), info + (current.Key.StartsWith("Launcher.") ? "\n\nClick or use ← → to change it. Saved with the launcher."
                 : LiveOptions.AtStartOnly(current.Key)
                     ? "\n\nClick or use ← → to change it. Saved to the game's own settings; the game behind the menu restarts to take it when you leave this page."
                     : LiveOptions.NotListened(current.Key)
